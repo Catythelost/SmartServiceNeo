@@ -1,0 +1,82 @@
+﻿<Window x:Class="SmartServiceNeo.CatalogManoperaWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Nomenclator Manoperă și Timpi de Lucru" Height="550" Width="700" WindowStartupLocation="CenterScreen" Background="#F3F4F6" Loaded="Window_Loaded">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="White" BorderBrush="#D1D5DB" BorderThickness="1" CornerRadius="4" Padding="15" Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                    <TextBlock Text="Denumire Operațiune:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <TextBox x:Name="TxtDenumire" Padding="8" FontSize="14"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                    <TextBlock Text="Timp (Ore ex: 1.5):" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <TextBox x:Name="TxtTimp" Padding="8" FontSize="14"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                    <TextBlock Text="Preț (RON):" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <TextBox x:Name="TxtPret" Padding="8" FontSize="14"/>
+                </StackPanel>
+
+                <Button Grid.Column="3" Content="➕ Adaugă" Click="BtnAdauga_Click" VerticalAlignment="Bottom" Background="#059669" Foreground="White" FontWeight="Bold" Padding="15,9" BorderThickness="0" Cursor="Hand">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="4"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Background="White" BorderBrush="#D1D5DB" BorderThickness="1" CornerRadius="4" Padding="10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Catalog Servicii Disponibile:" FontWeight="Bold" Foreground="#4B5563" Margin="0,0,0,10"/>
+
+                <DataGrid x:Name="GridManopera" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                          Background="White" RowHeight="35" HeadersVisibility="Column" BorderThickness="1" BorderBrush="#E5E7EB">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding ID_Operatiune}" Width="50"/>
+                        <DataGridTextColumn Header="Denumire Operațiune" Binding="{Binding Denumire_Operatiune}" Width="*"/>
+                        <DataGridTextColumn Header="Timp Estimat (Ore)" Binding="{Binding Timp_Estimat_Ore}" Width="150">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="HorizontalAlignment" Value="Center"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Preț (RON)" Binding="{Binding Pret_Manopera}" Width="120"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <Button Grid.Row="2" Content="❌ Șterge Operațiunea Selectată" Click="BtnSterge_Click" Background="#EF4444" Foreground="White" FontWeight="Bold" Padding="10" Margin="0,10,0,0" BorderThickness="0" Cursor="Hand" HorizontalAlignment="Left">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="4"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

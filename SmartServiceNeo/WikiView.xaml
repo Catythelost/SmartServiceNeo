@@ -1,0 +1,100 @@
+﻿<UserControl x:Class="SmartServiceNeo.WikiView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent" Loaded="UserControl_Loaded">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="White" BorderBrush="#D1D5DB" BorderThickness="1" CornerRadius="4" Padding="15" Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="220"/>
+                    <ColumnDefinition Width="200"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBox x:Name="TxtCautare" TextChanged="TxtCautare_TextChanged" Padding="10" FontSize="16" BorderBrush="#D1D5DB" Margin="0,0,15,0" Grid.Column="0"/>
+                <TextBlock IsHitTestVisible="False" Text="Caută cod, simptom, cuvânt cheie..." VerticalAlignment="Center" Margin="12,0,0,0" Foreground="#9CA3AF" FontSize="16" Grid.Column="0">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Text.Length, ElementName=TxtCautare}" Value="0">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+
+                <ComboBox x:Name="CmbFiltruMarca" SelectionChanged="CmbFiltruMarca_SelectionChanged" Grid.Column="1" Margin="0,0,15,0" Padding="10" FontSize="14" VerticalContentAlignment="Center" BorderBrush="#D1D5DB">
+                    <ComboBoxItem Content="Toate Mărcile (Fără Filtru)" IsSelected="True" FontWeight="Bold"/>
+                    <ComboBoxItem Content="Universal (Toate Mărcile)"/>
+                    <ComboBoxItem Content="VAG (VW, Audi, Skoda, Seat)"/>
+                    <ComboBoxItem Content="BMW / MINI"/>
+                    <ComboBoxItem Content="Mercedes-Benz"/>
+                    <ComboBoxItem Content="Ford"/>
+                    <ComboBoxItem Content="Renault / Dacia"/>
+                    <ComboBoxItem Content="Asiatice (Toyota, Honda, etc.)"/>
+                </ComboBox>
+
+                <Button Content="➕ Adaugă Eroare Nouă" Click="BtnAdaugaEroare_Click" Grid.Column="2" Background="#D97706" Foreground="White" FontSize="14" FontWeight="Bold" BorderThickness="0" Cursor="Hand">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="4"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Background="White" BorderBrush="#D1D5DB" BorderThickness="1" CornerRadius="4" Padding="10">
+            <DataGrid x:Name="GridWiki" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                      MouseDoubleClick="GridWiki_MouseDoubleClick" Background="White" RowHeight="45" 
+                      HeadersVisibility="Column" BorderThickness="0" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E5E7EB">
+                <DataGrid.ColumnHeaderStyle>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#F3F4F6"/>
+                        <Setter Property="Foreground" Value="#4B5563"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                        <Setter Property="Padding" Value="10"/>
+                    </Style>
+                </DataGrid.ColumnHeaderStyle>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Cod Eroare" Binding="{Binding Cod_Eroare}" Width="100">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="#DC2626"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="Margin" Value="10,0"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="Marcă Auto" Binding="{Binding Marca_Auto}" Width="150">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="#1E40AF"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="Simptom / Descriere" Binding="{Binding Simptom}" Width="250">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="Sfat (Dă dublu-click pentru detalii)" Binding="{Binding Pasi_Rezolvare}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>
