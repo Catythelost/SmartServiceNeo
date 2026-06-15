@@ -34,7 +34,7 @@
                     </TextBlock.Style>
                 </TextBlock>
 
-                <Button Content="Adaugă Piesă Nouă" Click="BtnAdaugaPiesa_Click" Grid.Column="1" Background="#059669" Foreground="White" FontSize="14" FontWeight="SemiBold" BorderThickness="0" Cursor="Hand"> <Button.Resources>
+                <Button Content="Adaugă Piesă Nouă" Click="BtnAdaugaPiesa_Click" Grid.Column="1" Background="#332E2C" Foreground="White" FontSize="14" FontWeight="SemiBold" BorderThickness="0" Cursor="Hand"> <Button.Resources>
                         <Style TargetType="Border">
                             <Setter Property="CornerRadius" Value="4"/>
                         </Style>

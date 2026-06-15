@@ -37,8 +37,8 @@
                         </Grid.ColumnDefinitions>
 
                         <StackPanel Grid.Column="0">
-                            <TextBlock Text="Nr. Înmatriculare (Auto-Căutare)" Foreground="#2563EB" FontWeight="SemiBold" FontSize="14" Margin="0,0,0,5"/>
-                            <TextBox x:Name="TxtNumarAuto" Padding="8" FontSize="14" BorderBrush="#2563EB" BorderThickness="2" CharacterCasing="Upper" TextChanged="TxtNumarAuto_TextChanged"/>
+                            <TextBlock Text="Nr. Înmatriculare (Auto-Căutare)" Foreground="#61131E" FontWeight="SemiBold" FontSize="14" Margin="0,0,0,5"/>
+                            <TextBox x:Name="TxtNumarAuto" Padding="8" FontSize="14" BorderBrush="#332E2C" BorderThickness="2" CharacterCasing="Upper" TextChanged="TxtNumarAuto_TextChanged"/>
                         </StackPanel>
 
                         <StackPanel Grid.Column="2">
@@ -53,7 +53,7 @@
                     <TextBlock Text="Descrierea defectului (reclamat de client)" Foreground="#4B5563" FontSize="14" Margin="0,0,0,5"/>
                     <TextBox x:Name="TxtDefect" Padding="8" FontSize="14" BorderBrush="#D1D5DB" Height="80" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,30"/>
 
-                    <Button Content="Deschide Fișă Reparație" Click="BtnDeschideFisa_Click" Background="#2563EB" Foreground="White" FontSize="16" FontWeight="SemiBold" Padding="10" BorderThickness="0" Cursor="Hand">
+                    <Button Content="Deschide Fișă Reparație" Click="BtnDeschideFisa_Click" Background="#332E2C" Foreground="White" FontSize="16" FontWeight="SemiBold" Padding="10" BorderThickness="0" Cursor="Hand">
                         <Button.Resources>
                             <Style TargetType="Border">
                                 <Setter Property="CornerRadius" Value="4"/>

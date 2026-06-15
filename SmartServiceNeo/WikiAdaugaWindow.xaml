@@ -24,7 +24,7 @@
             <TextBlock Text="Pași de Rezolvare Oficiali:" FontWeight="SemiBold" Margin="0,0,0,5"/>
             <TextBox x:Name="TxtRezolvare" Padding="8" FontSize="14" Height="100" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,20"/>
 
-            <Button Content="💾 Salvează în Baza de Date" Click="BtnSalveaza_Click" Background="#059669" Foreground="White" FontSize="16" FontWeight="Bold" Padding="10" BorderThickness="0" Cursor="Hand">
+            <Button Content=" Salvează în Baza de Date" Click="BtnSalveaza_Click" Background="#332E2C" Foreground="White" FontSize="16" FontWeight="Bold" Padding="10" BorderThickness="0" Cursor="Hand">
                 <Button.Resources>
                     <Style TargetType="Border">
                         <Setter Property="CornerRadius" Value="4"/>

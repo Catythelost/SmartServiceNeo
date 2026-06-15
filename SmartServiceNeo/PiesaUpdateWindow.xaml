@@ -10,7 +10,7 @@
             <TextBlock Text="Denumire Componentă (Blocat):" FontWeight="SemiBold" Margin="0,0,0,5" Foreground="#6B7280"/>
             <TextBox x:Name="TxtDenumire" Padding="8" FontSize="14" IsReadOnly="True" Background="#E5E7EB" Foreground="#4B5563" Margin="0,0,0,15"/>
 
-            <TextBlock x:Name="TxtStocCurent" Text="Stoc actual: 0 buc" FontWeight="Bold" Foreground="#2563EB" Margin="0,0,0,15"/>
+            <TextBlock x:Name="TxtStocCurent" Text="Stoc actual: 0 buc" FontWeight="Bold" Foreground="#332E2C" Margin="0,0,0,15"/>
 
             <Grid Margin="0,0,0,20">
                 <Grid.ColumnDefinitions>
@@ -20,8 +20,8 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Grid.Column="0">
-                    <TextBlock Text="Câte bucăți adaugi? [+]" FontWeight="Bold" Foreground="#059669" Margin="0,0,0,5"/>
-                    <TextBox x:Name="TxtAdaosCantitate" Text="0" Padding="8" FontSize="14" BorderBrush="#059669" BorderThickness="2"/>
+                    <TextBlock Text="Câte bucăți adaugi? [+]" FontWeight="Bold" Foreground="#332E2C" Margin="0,0,0,5"/>
+                    <TextBox x:Name="TxtAdaosCantitate" Text="0" Padding="8" FontSize="14" BorderBrush="#332E2C" BorderThickness="2"/>
                 </StackPanel>
 
                 <StackPanel Grid.Column="2">
@@ -30,7 +30,7 @@
                 </StackPanel>
             </Grid>
 
-            <Button Content="💾 Salvează Recepția" Click="BtnSalveaza_Click" Background="#2563EB" Foreground="White" FontSize="16" FontWeight="Bold" Padding="12" BorderThickness="0" Cursor="Hand">
+            <Button Content=" Salvează Recepția" Click="BtnSalveaza_Click" Background="#332E2C" Foreground="White" FontSize="16" FontWeight="Bold" Padding="12" BorderThickness="0" Cursor="Hand">
                 <Button.Resources>
                     <Style TargetType="Border">
                         <Setter Property="CornerRadius" Value="4"/>

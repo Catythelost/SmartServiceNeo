@@ -35,14 +35,7 @@
                         </Style>
                     </TextBlock.Style>
                 </TextBlock>
-
-                <Button Content="Exportă Listă" Grid.Column="1" Background="#4B5563" Foreground="White" FontSize="14" FontWeight="SemiBold" BorderThickness="0" Cursor="Hand">
-                    <Button.Resources>
-                        <Style TargetType="Border">
-                            <Setter Property="CornerRadius" Value="4"/>
-                        </Style>
-                    </Button.Resources>
-                </Button>
+                
             </Grid>
         </Border>
 

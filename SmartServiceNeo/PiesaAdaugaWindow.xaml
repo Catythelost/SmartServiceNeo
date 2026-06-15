@@ -28,7 +28,7 @@
                 </StackPanel>
             </Grid>
 
-            <Button Content="📦 Adaugă pe Stoc" Click="BtnAdauga_Click" Background="#059669" Foreground="White" FontSize="16" FontWeight="Bold" Padding="12" BorderThickness="0" Cursor="Hand">
+            <Button Content=" Adaugă pe Stoc" Click="BtnAdauga_Click" Background="#332E2C" Foreground="White" FontSize="16" FontWeight="Bold" Padding="12" BorderThickness="0" Cursor="Hand">
                 <Button.Resources>
                     <Style TargetType="Border">
                         <Setter Property="CornerRadius" Value="4"/>

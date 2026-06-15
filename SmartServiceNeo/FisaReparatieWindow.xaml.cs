@@ -35,6 +35,29 @@ namespace SmartServiceNeo
             IncarcaMagazia("");
             IncarcaCatalogManopera();
             IncarcaTotDevizul();
+
+            // APLICAM RESTRICTIILE AICI
+            AplicaRestrictiiRol();
+        }
+
+        private void AplicaRestrictiiRol()
+        {
+            if (LoginWindow.RolActivat == "Mecanic")
+            {
+                // Ascundem totalurile financiare (Folosim Hidden ca să păstrăm alinierea)
+                TxtSumaPiese.Visibility = Visibility.Hidden;
+                TxtSumaManopera.Visibility = Visibility.Hidden;
+                TxtTotalGeneral.Visibility = Visibility.Hidden;
+                TxtRestPlata.Visibility = Visibility.Hidden;
+
+                // Ascundem încasarea avansului
+                LblAvans.Visibility = Visibility.Collapsed;
+                TxtAvans.Visibility = Visibility.Collapsed;
+                BtnSalveazaAvans.Visibility = Visibility.Collapsed;
+
+                // Dezactivăm Exportul (Document Contabil)
+                if (BtnExport != null) BtnExport.Visibility = Visibility.Collapsed;
+            }
         }
 
         private void IncarcaDetaliiAutoSiAvans()
@@ -64,7 +87,6 @@ namespace SmartServiceNeo
 
                             string status = reader["Status_Lucrare"].ToString().Trim().ToLower();
 
-                            // 1. LACĂT TOTAL PENTRU ISTORIC
                             if (status == "finalizat")
                             {
                                 this.Title = "Deviz Lucrare - [ISTORIC / DOAR CITIRE]";
@@ -87,11 +109,10 @@ namespace SmartServiceNeo
 
                                 CmbMecanici.IsEnabled = false;
                             }
-                            // 2. NOU: MINI-LACĂT PENTRU MECANIC DACA A INCEPUT LUCRUL
                             else if (status == "în lucru" || status == "in lucru")
                             {
                                 CmbMecanici.IsEnabled = false;
-                                CmbMecanici.ToolTip = "Mecanicul nu mai poate fi schimbat deoarece lucrarea pe elevator a început deja!";
+                                CmbMecanici.ToolTip = "Mecanicul nu mai poate fi schimbat deoarece lucrarea a început deja!";
                             }
                         }
                     }
@@ -173,7 +194,6 @@ namespace SmartServiceNeo
             }
         }
 
-        // ====================== PIESE ======================
         private void TxtCautareStoc_TextChanged(object sender, TextChangedEventArgs e) { IncarcaMagazia(TxtCautareStoc.Text.Trim()); }
 
         private void IncarcaMagazia(string filtru)
@@ -303,7 +323,7 @@ namespace SmartServiceNeo
         {
             string denumire = TxtNumeManoperaCustom.Text.Trim();
             if (string.IsNullOrWhiteSpace(denumire)) { MessageBox.Show("Introduceți o descriere pentru lucrarea extra!", "Eroare", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
-            if (!decimal.TryParse(TxtTimpManoperaCustom.Text.Trim().Replace(",", "."), out decimal timp)) { MessageBox.Show("Timpul introdus nu este valid (ex: 1.5)!", "Eroare", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+            if (!decimal.TryParse(TxtTimpManoperaCustom.Text.Trim().Replace(",", "."), out decimal timp)) { MessageBox.Show("Timpul introdus nu este valid!", "Eroare", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
             if (!decimal.TryParse(TxtPretManoperaCustom.Text.Trim().Replace(",", "."), out decimal pret)) { MessageBox.Show("Prețul introdus nu este valid!", "Eroare", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
 
             using (MySqlConnection conn = dbHelper.GetConnection())
@@ -393,11 +413,11 @@ namespace SmartServiceNeo
             decimal restPlata = totalGeneral - avansSalvat;
             if (restPlata < 0) restPlata = 0;
 
-            TxtSumaPiese.Text = $"Piese: {totalPieseCalculat:F2} RON";
-            TxtSumaManopera.Text = $"Manoperă: {totalManoperaCalculat:F2} RON";
+            TxtSumaPiese.Text = $"Subtotal Piese: {totalPieseCalculat:F2} RON";
+            TxtSumaManopera.Text = $"Subtotal Manoperă: {totalManoperaCalculat:F2} RON";
             TxtTotalGeneral.Text = $"TOTAL: {totalGeneral:F2} RON";
-            TxtRestPlata.Text = $"REST PLATĂ: {restPlata:F2} RON";
-            TxtTimpEstimat.Text = $"⏳ Estimat: {timpTotalCalculat:F2} Ore";
+            TxtRestPlata.Text = $"REST DE PLATĂ: {restPlata:F2} RON";
+            TxtTimpEstimat.Text = $"⏳ Timp estimat: {timpTotalCalculat:F2} Ore";
         }
 
         private void BtnExport_Click(object sender, RoutedEventArgs e)

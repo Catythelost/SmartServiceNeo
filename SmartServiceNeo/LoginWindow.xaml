@@ -1,0 +1,44 @@
+﻿<Window x:Class="SmartServiceNeo.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Smart Service Neo - Autentificare" Height="520" Width="420" 
+        WindowStartupLocation="CenterScreen" Background="#F4F5F6" ResizeMode="NoResize">
+
+    <Grid>
+        <Border Background="#FFFFFF" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="8" Margin="25" Padding="25">
+            <StackPanel VerticalAlignment="Center">
+
+                <TextBlock Text="SMART SERVICE" FontSize="26" FontWeight="Bold" Foreground="#1E293B" HorizontalAlignment="Center"/>
+                <TextBlock Text="Sistem Management Atelier" FontSize="13" Foreground="#6B7280" HorizontalAlignment="Center" Margin="0,5,0,35"/>
+
+                <TextBlock Text="Nume utilizator:" FontSize="13" FontWeight="SemiBold" Foreground="#1F2937" Margin="0,0,0,5"/>
+                <TextBox x:Name="TxtUsername" Height="42" FontSize="15" Padding="10,0" BorderBrush="#D1D5DB" BorderThickness="1" Background="#F9FAFB" Margin="0,0,0,20" VerticalContentAlignment="Center">
+                    <TextBox.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="4"/>
+                        </Style>
+                    </TextBox.Resources>
+                </TextBox>
+
+                <TextBlock Text="Parolă acces:" FontSize="13" FontWeight="SemiBold" Foreground="#1F2937" Margin="0,0,0,5"/>
+                <PasswordBox x:Name="TxtParola" Height="42" FontSize="15" Padding="10,0" BorderBrush="#D1D5DB" BorderThickness="1" Background="#F9FAFB" Margin="0,0,0,30" VerticalContentAlignment="Center">
+                    <PasswordBox.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="4"/>
+                        </Style>
+                    </PasswordBox.Resources>
+                </PasswordBox>
+
+                <Button x:Name="BtnLogin" Content="AUTENTIFICARE" Click="BtnLogin_Click" Height="48" FontSize="14" FontWeight="Bold" Foreground="White" Background="#332E2C" BorderThickness="0" Cursor="Hand">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="4"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+
+                <TextBlock x:Name="TxtEroare" Text="User sau parolă incorecte!" Foreground="#DC2626" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,15,0,0" Visibility="Collapsed"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

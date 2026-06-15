@@ -2,6 +2,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Documents;
 using MySql.Data.MySqlClient;
 
 namespace SmartServiceNeo
@@ -28,8 +29,8 @@ namespace SmartServiceNeo
         {
             txtAuto.Text = "Disponibil pentru alocare";
             txtDefect.Text = "-";
-            txtStatus.Text = "Liber";
-            txtStatus.Foreground = new SolidColorBrush(Color.FromRgb(5, 150, 105));
+            txtStatus.Inlines.Clear();
+            txtStatus.Inlines.Add(new Run("STATUS: LIBER") { Foreground = new SolidColorBrush(Color.FromRgb(22, 101, 52)), FontWeight = FontWeights.Bold });
         }
 
         private void IncarcaDateLive()
@@ -70,35 +71,28 @@ namespace SmartServiceNeo
                             string defect = "Defect: " + reader["Defect_Reclamat"].ToString();
                             string post = reader["Post_Lucru"].ToString();
                             string mecanic = reader["Mecanic_Asignat"].ToString();
-
                             double timpLucrareOre = Convert.ToDouble(reader["TimpCalculat"]);
-                            string textStatusComplet = $"În Lucru (Estimat: {timpLucrareOre}h)";
 
-                            if (reader["Ora_Incepere_Lucru"] != DBNull.Value)
-                            {
-                                DateTime oraStart = Convert.ToDateTime(reader["Ora_Incepere_Lucru"]);
-                                DateTime oraGata = oraStart.AddHours(timpLucrareOre);
-
-                                textStatusComplet = $"🛠️ În Lucru (Mecanic: {mecanic})\n🕒 Început la: {oraStart:HH:mm}\n⏳ Estimat: {timpLucrareOre:F1}h\n🏁 Gata: ~{oraGata:HH:mm}";
-                            }
+                            DateTime oraStart = reader["Ora_Incepere_Lucru"] != DBNull.Value ? Convert.ToDateTime(reader["Ora_Incepere_Lucru"]) : DateTime.Now;
+                            DateTime oraGata = oraStart.AddHours(timpLucrareOre);
 
                             if (post == "Post 1 (Elevator)")
                             {
                                 TxtAuto1.Text = masina;
                                 TxtDefect1.Text = defect;
-                                SetareStatusOcupat(TxtStatus1, textStatusComplet);
+                                ActualizeazaStatusOcupat(TxtStatus1, mecanic, oraStart, timpLucrareOre, oraGata);
                             }
                             else if (post == "Post 2 (Elevator)")
                             {
                                 TxtAuto2.Text = masina;
                                 TxtDefect2.Text = defect;
-                                SetareStatusOcupat(TxtStatus2, textStatusComplet);
+                                ActualizeazaStatusOcupat(TxtStatus2, mecanic, oraStart, timpLucrareOre, oraGata);
                             }
                             else if (post == "Post 3 (Diagnoză)")
                             {
                                 TxtAuto3.Text = masina;
                                 TxtDefect3.Text = defect;
-                                SetareStatusOcupat(TxtStatus3, textStatusComplet);
+                                ActualizeazaStatusOcupat(TxtStatus3, mecanic, oraStart, timpLucrareOre, oraGata);
                             }
                         }
                     }
@@ -106,10 +100,26 @@ namespace SmartServiceNeo
             }
         }
 
-        private void SetareStatusOcupat(TextBlock txtStatus, string text)
+        private void ActualizeazaStatusOcupat(TextBlock txtStatus, string mecanic, DateTime oraStart, double timp, DateTime oraGata)
         {
-            txtStatus.Text = text;
-            txtStatus.Foreground = new SolidColorBrush(Color.FromRgb(220, 38, 38));
+            txtStatus.Inlines.Clear();
+
+            Run rStatus = new Run("STATUS: ÎN LUCRU\n")
+            {
+                Foreground = new SolidColorBrush(Color.FromRgb(16, 185, 129)),
+                FontWeight = FontWeights.Bold
+            };
+
+            Run rDetalii = new Run($"Responsabil: {mecanic}\n" +
+                                   $"Ora începerii: {oraStart:HH:mm}\n" +
+                                   $"Timp alocat: {timp:F1} ore\n" +
+                                   $"Termen estimat: {oraGata:HH:mm}")
+            {
+                Foreground = new SolidColorBrush(Color.FromRgb(75, 85, 99))
+            };
+
+            txtStatus.Inlines.Add(rStatus);
+            txtStatus.Inlines.Add(rDetalii);
         }
     }
 }

@@ -1,0 +1,29 @@
+﻿<Window x:Class="SmartServiceNeo.AdaugaProblemaWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Raportează Problemă Nouă" Height="450" Width="400" 
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Background="#F4F5F6">
+
+    <Border Background="White" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="6" Margin="20" Padding="20">
+        <StackPanel>
+            <TextBlock Text="Formular Problemă Nouă" FontSize="18" FontWeight="Bold" Foreground="#1E293B" Margin="0,0,0,20" HorizontalAlignment="Center"/>
+
+            <TextBlock Text="Cod Eroare (ex. P0420):" FontSize="13" Foreground="#4B5563" Margin="0,0,0,4"/>
+            <TextBox x:Name="TxtCodEroare" Height="34" FontSize="14" Padding="5,0" VerticalContentAlignment="Center" Margin="0,0,0,15"/>
+
+            <TextBlock Text="Marca Auto (ex. VW, BMW sau Universal):" FontSize="13" Foreground="#4B5563" Margin="0,0,0,4"/>
+            <TextBox x:Name="TxtMarca" Height="34" FontSize="14" Padding="5,0" VerticalContentAlignment="Center" Margin="0,0,0,15"/>
+
+            <TextBlock Text="Simptom Reclamat:" FontSize="13" Foreground="#4B5563" Margin="0,0,0,4"/>
+            <TextBox x:Name="TxtSimptom" Height="60" FontSize="14" Padding="5" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,20"/>
+
+            <Button x:Name="BtnSalveaza" Content="SALVEAZĂ PROBLEMA" Click="BtnSalveaza_Click" Height="40" Background="#332E2C" Foreground="White" FontWeight="Bold" Cursor="Hand">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="4"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+        </StackPanel>
+    </Border>
+</Window>
